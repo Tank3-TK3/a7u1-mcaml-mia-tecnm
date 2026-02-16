@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Conceptual del Ecosistema de Machine Learning</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Tema Claro y Minimalista (Sin degradados ni fondos oscuros) */
+            --bg-body: #f8fafc;       /* Gris muy claro, casi blanco */
+            --bg-card: #ffffff;       /* Blanco puro */
+            --bg-card-hover: #ffffff; /* Blanco al hover */
+            --text-primary: #1e293b;  /* Gris oscuro para títulos */
+            --text-secondary: #475569;/* Gris medio para párrafos */
+            --text-muted: #94a3b8;    /* Gris claro para detalles */
+            --border-color: #e2e8f0;  /* Borde muy sutil */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+            /* Colores Semánticos (Tonos pastel/claros para acentos sutiles) */
+            --c-paradigmas: #64748b;  /* Slate (Neutro) */
+            --c-metodologia: #a855f7; /* Morado suave */
+            --c-estrategias: #0ea5e9; /* Azul cielo suave */
+            --c-generativos: #22c55e; /* Verde */
+            --c-emergentes: #f97316;  /* Naranja */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center; /* Centrado general */
+        }
+
+        /* --- Header --- */
+        header {
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 15px;
+            color: var(--text-primary); /* Color sólido, sin degradado */
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .header-meta {
+            display: inline-flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: #ffffff;
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- Legend --- */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            background: #ffffff;
+            border-radius: 50px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+
+        .legend-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        /* --- Estructura del Mapa --- */
+        .level-section {
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .level-header {
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Centrado */
+            margin-bottom: 35px;
+            position: relative;
+            flex-direction: column; /* Apilado para mejor centrado */
+            gap: 10px;
+        }
+
+        .level-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: var(--text-primary);
+            color: #ffffff;
+        }
+
+        .level-title-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Auto-fit para centrado natural */
+            gap: 30px;
+            justify-content: center;
+        }
+
+        /* --- Tarjetas (Diseño Limpio) --- */
+        .area-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: left; /* Contenido interno alineado a la izquierda para lectura */
+            box-shadow: var(--shadow-sm);
+        }
+
+        .area-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--text-muted);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9; /* Fondo gris muy claro */
+            border-radius: 12px;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .formula-preview {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            background: #f8fafc; /* Fondo código claro */
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid transparent;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 6px 12px;
+            border-radius: 50px;
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Acentos de color sutiles por nivel */
+        .card-l1 .formula-preview { border-left-color: var(--c-paradigmas); }
+        .card-l1 .card-icon { color: var(--c-paradigmas); background: rgba(100, 116, 139, 0.1); }
+        
+        .card-l2 .formula-preview { border-left-color: var(--c-metodologia); }
+        .card-l2 .card-icon { color: var(--c-metodologia); background: rgba(168, 85, 247, 0.1); }
+        
+        .card-l3 .formula-preview { border-left-color: var(--c-estrategias); }
+        .card-l3 .card-icon { color: var(--c-estrategias); background: rgba(14, 165, 233, 0.1); }
+        
+        .card-l4 .formula-preview { border-left-color: var(--c-generativos); }
+        .card-l4 .card-icon { color: var(--c-generativos); background: rgba(34, 197, 94, 0.1); }
+        
+        .card-l5 .formula-preview { border-left-color: var(--c-emergentes); }
+        .card-l5 .card-icon { color: var(--c-emergentes); background: rgba(249, 115, 22, 0.1); }
+
+
+        /* --- Diagrama y Referencias --- */
+        .info-section {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 60px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            text-align: left; /* Contenido alineado a la izquierda */
+        }
+
+        .info-section h3, .info-section h2 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center; /* Títulos centrados */
+        }
+
+        .diagram-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .diagram-content pre {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .ref-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .ref-item {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 10px 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 3px solid var(--border-color);
+        }
+
+        /* --- Footer Académico --- */
+        .academic-footer {
+            margin-top: 100px;
+            text-align: center;
+            padding: 60px 20px;
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            border-radius: 16px 16px 0 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.02);
+        }
+
+        .footer-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .footer-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .footer-author {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .footer-degree {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .footer-institution {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- Modal (Blanco y limpio) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.9); /* Fondo blanco semitransparente */
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 50px;
+            position: relative;
+            text-align: left;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: #f1f5f9;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover { background: #e2e8f0; color: var(--text-primary); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .header-meta { flex-direction: column; gap: 5px; border-radius: 12px; }
+            .areas-grid { grid-template-columns: 1fr; }
+            .ref-list { grid-template-columns: 1fr; }
+            .modal-content { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Mapa Conceptual de Machine Learning</h1>
+            <p class="subtitle">Taxonomía Jerárquica de 14 Áreas Interconectadas</p>
+            <div class="header-meta">
+                <span>Actividad 7 - Unidad 1</span>
+                <span>•</span>
+                <span>Materia: Aprendizaje Automático</span>
+            </div>
+        </header>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <span class="dot" style="background: var(--c-paradigmas);"></span>
+                Paradigmas (Nivel 1)
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background: var(--c-metodologia);"></span>
+                Metodología (Nivel 2)
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background: var(--c-estrategias);"></span>
+                Estrategias (Nivel 3)
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background: var(--c-generativos);"></span>
+                Generativos (Nivel 4)
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background: var(--c-emergentes);"></span>
+                Emergentes (Nivel 5)
+            </div>
+        </div>
+
+        <!-- Nivel 1 -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge" style="background: var(--c-paradigmas);">Nivel 1</span>
+                <span class="level-title-text">Paradigmas de Aprendizaje</span>
+            </div>
+            <div class="areas-grid">
+                <!-- Cards Nivel 1 -->
+                <div class="area-card card-l1" data-area="supervisado">
+                    <div class="card-top">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">Aprendizaje Supervisado</div>
+                    </div>
+                    <div class="card-desc">Aprendizaje con pares etiquetados (x, y) donde se busca aprender una función h: ℝᵈ → C.</div>
+                    <div class="formula-preview">ERM: θ* = argmin θ (1/n) Σ ℓ(...)</div>
+                    <div class="tags-container">
+                        <span class="tag">Clasificación</span>
+                        <span class="tag">Predicción</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l1" data-area="nosupervisado">
+                    <div class="card-top">
+                        <div class="card-icon">🔍</div>
+                        <div class="card-title">Aprendizaje No Supervisado</div>
+                    </div>
+                    <div class="card-desc">Descubrir estructura en datos sin etiquetas: clustering y reducción dimensional.</div>
+                    <div class="formula-preview">K-Means, PCA, Densidad</div>
+                    <div class="tags-container">
+                        <span class="tag">Clustering</span>
+                        <span class="tag">Anomalías</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l1" data-area="semisupervisado">
+                    <div class="card-top">
+                        <div class="card-icon">⚖️</div>
+                        <div class="card-title">Aprendizaje Semi-supervisado</div>
+                    </div>
+                    <div class="card-desc">Combina pocos datos etiquetados con muchos sin etiquetar bajo supuestos de suavidad.</div>
+                    <div class="formula-preview">L = Ls + λ·Lu</div>
+                    <div class="tags-container">
+                        <span class="tag">Texto</span>
+                        <span class="tag">Imagen Médica</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l1" data-area="autosupervisado">
+                    <div class="card-top">
+                        <div class="card-icon">🎭</div>
+                        <div class="card-title">Aprendizaje Auto-supervisado</div>
+                    </div>
+                    <div class="card-desc">Genera señales de supervisión desde los datos. Paradigma contrastivo y enmascarado.</div>
+                    <div class="formula-preview">InfoNCE / MLM (BERT)</div>
+                    <div class="tags-container">
+                        <span class="tag">BERT</span>
+                        <span class="tag">SimCLR</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l1" data-area="refuerzo">
+                    <div class="card-top">
+                        <div class="card-icon">🎮</div>
+                        <div class="card-title">Aprendizaje por Refuerzo</div>
+                    </div>
+                    <div class="card-desc">Decisiones secuenciales mediante interacción, maximizando recompensa en un MDP.</div>
+                    <div class="formula-preview">Bellman / PPO</div>
+                    <div class="tags-container">
+                        <span class="tag">Robótica</span>
+                        <span class="tag">Juegos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nivel 2 -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge" style="background: var(--c-metodologia);">Nivel 2</span>
+                <span class="level-title-text">Metodología Computacional</span>
+            </div>
+            <div class="areas-grid">
+                <div class="area-card card-l2" data-area="deeplearning">
+                    <div class="card-top">
+                        <div class="card-icon">🚀</div>
+                        <div class="card-title">Deep Learning</div>
+                    </div>
+                    <div class="card-desc">Modelos de múltiples capas que aprenden representaciones jerárquicas. Transversal.</div>
+                    <div class="formula-preview">Backpropagation / Attention</div>
+                    <div class="tags-container">
+                        <span class="tag">CNNs</span>
+                        <span class="tag">Transformers</span>
+                        <span class="tag">AlphaFold</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nivel 3 -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge" style="background: var(--c-estrategias);">Nivel 3</span>
+                <span class="level-title-text">Estrategias de Transferencia</span>
+            </div>
+            <div class="areas-grid">
+                <div class="area-card card-l3" data-area="transfer">
+                    <div class="card-top">
+                        <div class="card-icon">🔀</div>
+                        <div class="card-title">Transfer Learning</div>
+                    </div>
+                    <div class="card-desc">Reutiliza conocimiento de dominio fuente para mejorar aprendizaje en dominio objetivo.</div>
+                    <div class="formula-preview">Fine-tuning / MMD</div>
+                    <div class="tags-container">
+                        <span class="tag">Foundation Models</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l3" data-area="metalearning">
+                    <div class="card-top">
+                        <div class="card-icon">🧩</div>
+                        <div class="card-title">Meta-Learning</div>
+                    </div>
+                    <div class="card-desc">"Aprender a aprender": mejora el algoritmo a partir de múltiples episodios.</div>
+                    <div class="formula-preview">MAML / Optimizacion Bi-nivel</div>
+                    <div class="tags-container">
+                        <span class="tag">Few-shot</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l3" data-area="federado">
+                    <div class="card-top">
+                        <div class="card-icon">🌐</div>
+                        <div class="card-title">Aprendizaje Federado</div>
+                    </div>
+                    <div class="card-desc">Entrenamiento distribuido donde datos permanecen locales. Privacidad por diseño.</div>
+                    <div class="formula-preview">FedAvg / FedProx</div>
+                    <div class="tags-container">
+                        <span class="tag">Privacidad</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l3" data-area="multitask">
+                    <div class="card-top">
+                        <div class="card-icon">📚</div>
+                        <div class="card-title">Multi-task Learning</div>
+                    </div>
+                    <div class="card-desc">Aprende múltiples tareas simultáneamente compartiendo representaciones.</div>
+                    <div class="formula-preview">Hard/Soft parameter sharing</div>
+                    <div class="tags-container">
+                        <span class="tag">Eficiencia</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l3" data-area="curriculum">
+                    <div class="card-top">
+                        <div class="card-icon">📖</div>
+                        <div class="card-title">Curriculum Learning</div>
+                    </div>
+                    <div class="card-desc">Ordena ejemplos de fácil a difícil. Acelera convergencia y mejora mínimos locales.</div>
+                    <div class="formula-preview">Continuation Method</div>
+                    <div class="tags-container">
+                        <span class="tag">Pedagogía AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nivel 4 -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge" style="background: var(--c-generativos);">Nivel 4</span>
+                <span class="level-title-text">Modelos Generativos</span>
+            </div>
+            <div class="areas-grid">
+                <div class="area-card card-l4" data-area="gans">
+                    <div class="card-top">
+                        <div class="card-icon">⚔️</div>
+                        <div class="card-title">GANs</div>
+                    </div>
+                    <div class="card-desc">Juego minimax entre generador y discriminador. Optimización de divergencia.</div>
+                    <div class="formula-preview">Minimax: min G max D V(D,G)</div>
+                    <div class="tags-container">
+                        <span class="tag">StyleGAN</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l4" data-area="vaes">
+                    <div class="card-top">
+                        <div class="card-icon">🔐</div>
+                        <div class="card-title">VAEs</div>
+                    </div>
+                    <div class="card-desc">Inferencia variacional maximizando ELBO. Espacio latente interpretable.</div>
+                    <div class="formula-preview">ELBO / Reparametrización</div>
+                    <div class="tags-container">
+                        <span class="tag">Disentanglement</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l4" data-area="difusion">
+                    <div class="card-top">
+                        <div class="card-icon">🌊</div>
+                        <div class="card-title">Modelos de Difusión</div>
+                    </div>
+                    <div class="card-desc">Estado del arte. Revierte destrucción de señal mediante denoising score matching.</div>
+                    <div class="formula-preview">Forward / Reverse Process</div>
+                    <div class="tags-container">
+                        <span class="tag">Stable Diffusion</span>
+                        <span class="tag">DALL-E</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nivel 5 -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge" style="background: var(--c-emergentes);">Nivel 5</span>
+                <span class="level-title-text">Áreas Emergentes</span>
+            </div>
+            <div class="areas-grid">
+                <div class="area-card card-l5" data-area="nas">
+                    <div class="card-top">
+                        <div class="card-icon">🏗️</div>
+                        <div class="card-title">Neural Architecture Search</div>
+                    </div>
+                    <div class="card-desc">Automatiza diseño de arquitecturas como optimización bi-nivel.</div>
+                    <div class="formula-preview">Bi-nivel: argmax Acc_val</div>
+                    <div class="tags-container">
+                        <span class="tag">AutoML</span>
+                    </div>
+                </div>
+
+                <div class="area-card card-l5" data-area="causal">
+                    <div class="card-top">
+                        <div class="card-icon">🔗</div>
+                        <div class="card-title">Causal Learning</div>
+                    </div>
+                    <div class="card-desc">Trasciende correlaciones hacia relaciones causales. Mecanismos invariantes.</div>
+                    <div class="formula-preview">do-calculus / SCM</div>
+                    <div class="tags-container">
+                        <span class="tag">Inferencia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagrama -->
+        <div class="info-section diagram-content">
+            <h3>🏛️ Arquitectura Jerárquica: Integración</h3>
+            <pre style="font-family: 'Courier New', monospace; overflow-x: auto;">
+                        MACHINE LEARNING
+                             │
+         ┌───────────────────┼───────────────────┐
+         │                   │                   │
+    <span style="color: var(--c-paradigmas);">PARADIGMAS</span>          <span style="color: var(--c-metodologia);">METODOLOGÍA</span>         <span style="color: var(--c-estrategias);">ESTRATEGIAS</span>
+  (supervisión)        (computacional)     (conocimiento)
+         │                   │                   │
+  ├─ Supervisado        <span style="color: var(--c-metodologia);">Deep Learning</span>      ├─ Transfer Learning
+  ├─ No Supervisado     (transversal a     ├─ Meta-Learning
+  ├─ Semi-supervisado    todos los         ├─ Multi-task Learning
+  ├─ Auto-supervisado    niveles)          ├─ Federated Learning
+  └─ Refuerzo                              └─ Curriculum Learning
+                                    
+    <span style="color: var(--c-generativos);">MODELOS GENERATIVOS</span>       <span style="color: var(--c-emergentes);">ÁREAS META-NIVEL</span>
+         │                         │
+  ├─ GANs (adversarial)     ├─ NAS (diseño automático)
+  ├─ VAEs (variacional)     └─ Causal ML (epistemología)
+  └─ Difusión (score-based)
+
+<strong style="color: var(--c-estrategias);">PARADIGMA DOMINANTE ACTUAL:</strong>
+Pre-entrenamiento Auto-supervisado (Nivel 1) + Deep Learning (Nivel 2) 
+→ Transfer Learning a tareas específicas (Nivel 3)
+            </pre>
+        </div>
+
+        <!-- Referencias -->
+        <div class="info-section">
+            <h2>📚 Referencias Académicas Principales</h2>
+            <div class="ref-list">
+                <div class="ref-item"><strong>Bishop, C.M.</strong> (2006). <em>Pattern Recognition and Machine Learning</em>. Springer.</div>
+                <div class="ref-item"><strong>Goodfellow, I., et al.</strong> (2016). <em>Deep Learning</em>. MIT Press.</div>
+                <div class="ref-item"><strong>Sutton, R.S. & Barto, A.G.</strong> (2018). <em>Reinforcement Learning</em>. MIT Press.</div>
+                <div class="ref-item"><strong>Murphy, K.P.</strong> (2022). <em>Probabilistic Machine Learning</em>. MIT Press.</div>
+                <div class="ref-item"><strong>Mitchell, T.M.</strong> (1997). <em>Machine Learning</em>. McGraw-Hill.</div>
+                <div class="ref-item"><strong>Pan, S.J. & Yang, Q.</strong> (2010). A Survey on Transfer Learning. <em>IEEE TKDE</em>.</div>
+                <div class="ref-item"><strong>Hospedales, T.M. et al.</strong> (2022). Meta-Learning in Neural Networks. <em>IEEE TPAMI</em>.</div>
+                <div class="ref-item"><strong>LeCun, Y. et al.</strong> (2015). Deep learning. <em>Nature</em>.</div>
+                <div class="ref-item"><strong>Vaswani, A. et al.</strong> (2017). Attention is all you need. <em>NeurIPS</em>.</div>
+                <div class="ref-item"><strong>Pearl, J.</strong> (2009). <em>Causality</em>. Cambridge University Press.</div>
+            </div>
+        </div>
+
+        <!-- Footer Académico Solicitado -->
+        <footer class="academic-footer">
+            <div class="footer-content">
+                <div class="footer-label">Elaborado por</div>
+                <div class="footer-author">Roberto Cruz Lozano</div>
+                <div class="footer-degree">Maestría en Inteligencia Artificial</div>
+                <div class="footer-institution">
+                    Tecnológico Nacional de México (TecNM) — Instituto Tecnológico El Llano Aguascalientes
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Modal Detalle -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const areasData = {
+            supervisado: {
+                title: "Aprendizaje Supervisado",
+                icon: "📊",
+                color: "var(--c-paradigmas)",
+                definition: "El aprendizaje supervisado es el paradigma fundamental donde se dispone de un conjunto de entrenamiento D = {(x₁, y₁), ..., (xₙ, yₙ)} de pares entrada-salida extraídos de una distribución P(X, Y) desconocida. El objetivo es aprender una función h: ℝᵈ → C que minimice el riesgo esperado sobre datos no vistos.",
+                formulas: [
+                    "Minimización del Riesgo Empírico (ERM): θ* = argmin_θ (1/n) Σᵢ₌₁ⁿ ℓ(h_θ(xᵢ), yᵢ)",
+                    "MSE (regresión): ℓ = (1/n)Σ(h(xᵢ) - yᵢ)²",
+                    "Cross-entropy (clasificación): ℓ = -Σ yᵢ log(h(xᵢ))",
+                    "SVM (margen máximo): min (1/2)||w||² s.t. yᵢ(wᵀxᵢ - b) ≥ 1"
+                ],
+                algorithms: "Regresión Lineal/Logística, SVMs, Random Forests, Gradient Boosting (XGBoost/LightGBM), k-NN, Redes Neuronales Profundas",
+                applications: "Clasificación de imágenes médicas (detección de tumores), filtrado de spam, reconocimiento de voz (ASR), predicción financiera (credit scoring), sistemas de conducción autónoma",
+                references: "Mitchell (1997), Bishop (2006), Vapnik (1995), Hastie et al. (2009)"
+            },
+            nosupervisado: {
+                title: "Aprendizaje No Supervisado",
+                icon: "🔍",
+                color: "var(--c-paradigmas)",
+                definition: "Opera sobre datos sin etiquetas D = {x₁, ..., xₙ}, buscando descubrir la estructura intrínseca mediante tres tareas principales: estimación de densidad p(x), clustering (agrupamiento) y reducción de dimensionalidad.",
+                formulas: [
+                    "K-Means: J = Σⱼ₌₁ᴷ Σᵢ∈Cⱼ ||xᵢ - μⱼ||² (minimizar varianza intra-cluster)",
+                    "Gaussian Mixture Models: p(x) = Σₖ πₖ N(x | μₖ, Σₖ)",
+                    "EM Algorithm: Alterna E-step (responsabilidades) y M-step (parámetros)",
+                    "PCA: max_u uᵀSu sujeto a uᵀu = 1 (problema de valores propios)"
+                ],
+                algorithms: "K-Means (Lloyd 1982), DBSCAN, Clustering Jerárquico, PCA (Pearson 1901), t-SNE (visualización no lineal), UMAP, Autoencoders, GMMs con EM",
+                applications: "Detección de anomalías financieras (fraude), segmentación de clientes (marketing), visualización de datos genómicos (bioinformática), sistemas de recomendación (collaborative filtering), compresión de datos",
+                references: "Dempster et al. (1977), Bishop (2006), van der Maaten & Hinton (2008), McInnes et al. (2018)"
+            },
+            semisupervisado: {
+                title: "Aprendizaje Semi-supervisado",
+                icon: "⚖️",
+                color: "var(--c-paradigmas)",
+                definition: "Combina datos etiquetados D_l = {(x₁, y₁), ..., (x_l, y_l)} con no etiquetados D_u = {x_{l+1}, ..., x_{l+u}} donde típicamente u >> l. Explota tres supuestos: suavidad, separación de baja densidad y estructura de variedad.",
+                formulas: [
+                    "Objetivo combinado: L = L_s + λ·L_u (supervisada + no supervisada)",
+                    "FixMatch: genera pseudo-etiquetas ŷ_b = argmax(q_b) con umbral τ",
+                    "Regularización de variedad: min_f Σ ℓ(f(xᵢ), yᵢ) + γ_I Σᵢ,ⱼ wᵢⱼ(f(xᵢ) - f(xⱼ))²",
+                    "Consistency regularization: penaliza predicciones inconsistentes bajo perturbaciones"
+                ],
+                algorithms: "Self-training/Pseudo-labeling (Scudder 1965), Co-training (Blum & Mitchell 1998), Label Propagation, Transductive SVM, MixMatch (Berthelot et al. 2019), FixMatch (94.93% CIFAR-10 con 250 etiquetas), FlexMatch",
+                applications: "Clasificación de texto con pocas etiquetas (análisis de sentimiento), imagen médica con etiquetado escaso (radiología), reconocimiento de voz con transcripciones limitadas, detección de objetos con anotaciones parciales",
+                references: "Chapelle et al. (2006), Sohn et al. (2020), Van Engelen & Hoos (2020)"
+            },
+            autosupervisado: {
+                title: "Aprendizaje Auto-supervisado",
+                icon: "🎭",
+                color: "var(--c-paradigmas)",
+                definition: "Genera señales de supervisión directamente de los datos mediante pretext tasks, aprendiendo representaciones transferibles sin anotaciones humanas. Dos paradigmas: contrastivo (maximizar acuerdo entre vistas aumentadas) y predicción enmascarada.",
+                formulas: [
+                    "InfoNCE Loss: L = −log[exp(sim(zᵢ, zⱼ)/τ) / Σₖ exp(sim(zᵢ, zₖ)/τ)]",
+                    "Masked Language Modeling (BERT): L_MLM = −Σᵢ∈M log P(xᵢ | x_\\M)",
+                    "BYOL (sin negativos): L = ||q_θ(z_θ) − sg(z_ξ)||²",
+                    "Contrastive learning maximiza cota inferior de I(x₁; x₂)"
+                ],
+                algorithms: "SimCLR (76.5% top-1 ImageNet), BYOL, MAE (enmascara 75% patches), DINO/DINOv2 (emergencia de segmentación), BERT (340M params, GLUE 80.5%), GPT (modelado autorregresivo), MoCo, SwAV",
+                applications: "Pre-entrenamiento de visión (clasificación, detección), modelos de lenguaje (BERT, GPT), representaciones multi-modales (CLIP), aprendizaje de embeddings para downstream tasks, análisis de video sin supervisión",
+                references: "Chen et al. (2020), Devlin et al. (2019), He et al. (2022), Caron et al. (2021)"
+            },
+            refuerzo: {
+                title: "Aprendizaje por Refuerzo",
+                icon: "🎮",
+                color: "var(--c-paradigmas)",
+                definition: "Paradigma donde un agente aprende a tomar decisiones secuenciales mediante interacción con un entorno, buscando maximizar una señal de recompensa acumulada. Modelado como MDP (S, A, P, R, γ).",
+                formulas: [
+                    "Retorno descontado: G_t = Σₖ₌₀^∞ γᵏ R_{t+k+1}",
+                    "Función de valor: V_π(s) = E_π[G_t | S_t = s]",
+                    "Ecuación de Bellman: V*(s) = max_a Σ_{s',r} p(s',r|s,a)[r + γV*(s')]",
+                    "Policy Gradient: ∇_θ J(θ) = E_π[∇_θ log π_θ(a|s)·Q_π(s,a)]",
+                    "PPO clipped: L = E[min(r_t(θ)A_t, clip(r_t(θ), 1-ε, 1+ε)A_t)]"
+                ],
+                algorithms: "Q-Learning (Watkins & Dayan 1992), SARSA, DQN (rendimiento humano en 49 juegos Atari), PPO, SAC, A3C, AlphaGo/AlphaZero (dominaron Go y ajedrez), RLHF para alineación de LLMs",
+                applications: "Juegos (Atari, Go, StarCraft II), robótica (manipulación, locomoción), conducción autónoma, optimización de recursos, alineación de modelos de lenguaje (InstructGPT 1.3B > GPT-3 175B en evaluaciones humanas)",
+                references: "Sutton & Barto (2018), Mnih et al. (2015), Silver et al. (2016/2018), Ouyang et al. (2022)"
+            },
+            deeplearning: {
+                title: "Deep Learning",
+                icon: "🚀",
+                color: "var(--c-metodologia)",
+                definition: "Metodología computacional transversal aplicable a todos los paradigmas. Modelos de múltiples capas que aprenden representaciones jerárquicas de datos con niveles crecientes de abstracción (LeCun, Bengio & Hinton 2015).",
+                formulas: [
+                    "Forward pass: h^(l) = f(W^(l)h^(l-1) + b^(l)) para L capas",
+                    "Backpropagation: ∂L/∂h^(l) = ∂L/∂h^(l+1) · ∂h^(l+1)/∂h^(l) (regla de la cadena)",
+                    "Teorema Aproximación Universal: Existe red 1-capa tal que |f(x) − g(x)| < ε",
+                    "Scaled Dot-Product Attention: Attention(Q,K,V) = softmax(QK^T/√d_k)V",
+                    "Residual connections: y = F(x, {W_i}) + x (ResNets)"
+                ],
+                algorithms: "CNNs (LeCun et al. 1998, visión), LSTMs/GRUs (secuencias, Hochreiter & Schmidhuber 1997), Transformers (Vaswani et al. 2017, eliminó recurrencia, 28.4 BLEU), ResNets (He et al. 2016, 152 capas, 3.57% error ImageNet), BERT/GPT (NLP)",
+                applications: "Visión por computadora (ImageNet, detección de objetos), NLP (traducción automática, LLMs), reconocimiento de voz, predicción de estructura proteica (AlphaFold con precisión atómica), generación de contenido, juegos (AlphaGo)",
+                references: "LeCun et al. (2015, Nature), Goodfellow et al. (2016), Vaswani et al. (2017), He et al. (2016)"
+            },
+            transfer: {
+                title: "Transfer Learning",
+                icon: "🔀",
+                color: "var(--c-estrategias)",
+                definition: "Reutilización de conocimiento de un dominio fuente D_S con tarea T_S para mejorar aprendizaje en dominio objetivo D_T con tarea T_T donde D_S ≠ D_T o T_S ≠ T_T (Pan & Yang 2010).",
+                formulas: [
+                    "Dominio: D = {X, P(X)} (espacio + distribución)",
+                    "Tarea: T = {Y, f(·)} (etiquetas + función predictiva)",
+                    "MMD (discrepancia): ||E_{x~P_S}[φ(x)] − E_{x~P_T}[φ(x)]||_H",
+                    "Fine-tuning: Inicializar θ con θ*_backbone, actualizar con lr reducido"
+                ],
+                algorithms: "Feature extraction (backbone congelado), Fine-tuning parcial/completo (capas profundas ajustables), Domain Adversarial Neural Networks (Ganin & Lempitsky 2015), TrAdaBoost, Transfer Component Analysis, Foundation models (BERT, GPT, CLIP)",
+                applications: "Adaptación de modelos pre-entrenados (ImageNet → tarea específica), traducción entre dominios (simulación → real), transfer learning médico (modelo general → enfermedad específica), NLP (BERT fine-tuning), visión-lenguaje (CLIP)",
+                references: "Pan & Yang (2010, IEEE TKDE), Zhuang et al. (2021), Weiss et al. (2016)"
+            },
+            metalearning: {
+                title: "Meta-Learning",
+                icon: "🧩",
+                color: "var(--c-estrategias)",
+                definition: "'Aprender a aprender': mejora el algoritmo de aprendizaje a partir de experiencia con múltiples tareas {T_i} muestreadas de p(T). Extrae meta-conocimiento ω que acelera adaptación a tareas nuevas.",
+                formulas: [
+                    "Optimización bi-nivel:",
+                    "  Externo: min_ω Σ L^meta(θ*_i(ω), D^test_i)",
+                    "  Interno: θ*_i(ω) = argmin_θ L^task(θ, ω, D^train_i)",
+                    "MAML inner loop: θ'_i = θ − α∇_θ L_Ti(f_θ)",
+                    "MAML outer loop: θ ← θ − β∇_θ Σ L_Ti(f_θ'i)"
+                ],
+                algorithms: "MAML (Finn et al. 2017, model-agnostic), Prototypical Networks (clasificación por proximidad a prototipos), Matching Networks (protocolo N-way K-shot), Siamese Networks, MANN (memoria externa), Reptile, iMAML (gradientes implícitos)",
+                applications: "Few-shot learning (clasificación con 1-5 ejemplos), one-shot learning, adaptación rápida de robots a nuevas tareas, personalización de modelos médicos, drug discovery con datos limitados",
+                references: "Hospedales et al. (2022, IEEE TPAMI), Finn et al. (2017), Snell et al. (2017)"
+            },
+            federado: {
+                title: "Aprendizaje Federado",
+                icon: "🌐",
+                color: "var(--c-estrategias)",
+                definition: "Entrenamiento distribuido donde datos permanecen en dispositivos locales y solo se intercambian actualizaciones de modelo. Privacidad por diseño (data minimization). McMahan et al. 2017.",
+                formulas: [
+                    "Optimización federada: min_w f(w) = Σₖ (n_k/n) F_k(w)",
+                    "F_k(w): pérdida local del cliente k sobre sus datos P_k",
+                    "FedAvg: w_{t+1} = Σₖ (n_k/n) w_k^{t+1} (agregación ponderada)",
+                    "FedProx: min F_k(w_k) + (μ/2)||w_k − w_t||² (término proximal)",
+                    "Differential Privacy: w̃ = w + N(0, σ²S²I)"
+                ],
+                algorithms: "FedAvg (10-100× reducción comunicación vs FedSGD), FedProx (mejora 22% en datos heterogéneos), FedBN, FedNova, Differential Privacy integration, Secure Aggregation",
+                applications: "Google Gboard (predicción teclado móvil sin enviar datos), healthcare distribuida (hospitales colaboran sin compartir datos pacientes), detección de fraude bancario, asistentes móviles, edge computing",
+                references: "McMahan et al. (2017, AISTATS), Kairouz et al. (2021, Found. Trends ML), Li et al. (2020)"
+            },
+            multitask: {
+                title: "Multi-task Learning",
+                icon: "📚",
+                color: "var(--c-estrategias)",
+                definition: "Aprende múltiples tareas relacionadas simultáneamente compartiendo representaciones. Usa señales de tareas relacionadas como sesgo inductivo, reduciendo overfitting en orden N (Caruana 1997).",
+                formulas: [
+                    "Objetivo: min Σ_t λ_t·L_t(f(x; θ_sh, θ_t), y_t)",
+                    "Hard parameter sharing: capas compartidas θ_sh + cabezales específicos θ_t",
+                    "Soft parameter sharing: regulariza distancia entre parámetros específicos",
+                    "Reduction overfitting: O(N) donde N = número de tareas"
+                ],
+                algorithms: "Hard parameter sharing (arquitecturas multi-head), Soft parameter sharing, Cross-Stitch Networks (Misra et al. 2016), Sluice Networks, MMoE (Ma et al. 2018, multi-gate mixture-of-experts), Task-specific attention",
+                applications: "NLP multi-tarea (POS tagging + NER + parsing simultáneos), visión por computadora (detección + segmentación), sistemas de recomendación (CTR + conversión), robótica (múltiples habilidades motoras)",
+                references: "Caruana (1997, Machine Learning), Ruder (2017), Misra et al. (2016)"
+            },
+            curriculum: {
+                title: "Curriculum Learning",
+                icon: "📖",
+                color: "var(--c-estrategias)",
+                definition: "Formaliza pedagogía humana como continuation method: ordena ejemplos de entrenamiento de fácil a difícil. Acelera convergencia y mejora calidad de mínimos locales (Bengio et al. 2009).",
+                formulas: [
+                    "Continuation method: Q_λ(z) ∝ W_λ(z)·P(z)",
+                    "W_0: favorece ejemplos fáciles (distribución suavizada)",
+                    "W_1 = 1: distribución completa (sin ponderación)",
+                    "Transición gradual de λ: 0 → 1 durante entrenamiento"
+                ],
+                algorithms: "Curriculum por dificultad manual, Self-Paced Learning (Kumar et al. 2010, automático), Teacher-Student Curriculum Learning, Dynamic curriculum, Progressive training (GANs progresivos)",
+                applications: "Entrenamiento de redes profundas (convergencia más rápida), NLP (secuencias cortas → largas), visión (resolución baja → alta en GANs progresivos), robótica (tareas simples → complejas), RL (niveles de juego)",
+                references: "Bengio et al. (2009, ICML), Kumar et al. (2010), Soviany et al. (2022)"
+            },
+            gans: {
+                title: "GANs - Redes Generativas Adversarias",
+                icon: "⚔️",
+                color: "var(--c-generativos)",
+                definition: "Juego minimax entre generador G (crea muestras falsas) y discriminador D (distingue reales de falsas). Optimización implícita de divergencia Jensen-Shannon. Goodfellow et al. 2014.",
+                formulas: [
+                    "Minimax: min_G max_D V(D,G) = E_{x~p_data}[log D(x)] + E_{z~p_z}[log(1−D(G(z)))]",
+                    "Discriminador óptimo: D*_G(x) = p_data(x)/(p_data(x) + p_g(x))",
+                    "Mínimo global alcanzado ⟺ p_g = p_data",
+                    "Wasserstein distance (WGAN): W(p_r, p_g) = inf E[||x−y||]"
+                ],
+                algorithms: "GAN original (Goodfellow et al. 2014), DCGAN (Radford et al. 2016, convoluciones), StyleGAN (Karras et al. 2019, control fino por estilos), CycleGAN (traducción sin pares), WGAN (Arjovsky et al. 2017, distancia Wasserstein), BigGAN, ProGAN",
+                applications: "Generación de imágenes fotorrealistas, style transfer, image-to-image translation, super-resolución, data augmentation, generación de arte digital, deepfakes (ética), diseño asistido",
+                references: "Goodfellow et al. (2014, NeurIPS), Arjovsky et al. (2017), Karras et al. (2019)"
+            },
+            vaes: {
+                title: "VAEs - Autoencoders Variacionales",
+                icon: "🔐",
+                color: "var(--c-generativos)",
+                definition: "Inferencia variacional para modelos generativos latentes. Maximiza Evidence Lower Bound (ELBO). Likelihood tractable, espacio latente interpretable, muestreo mediante reparametrización. Kingma & Welling 2014.",
+                formulas: [
+                    "ELBO: L_{θ,φ}(x) = E_{q_φ(z|x)}[log p_θ(x|z)] − D_KL(q_φ(z|x) || p(z))",
+                    "Término 1: reconstrucción (log p_θ(x|z))",
+                    "Término 2: regularización KL hacia prior p(z) = N(0,I)",
+                    "Reparametrización: z = μ_φ(x) + σ_φ(x)⊙ε donde ε ~ N(0,I)",
+                    "β-VAE: β·D_KL para control de disentanglement"
+                ],
+                algorithms: "VAE original (Kingma & Welling 2014), β-VAE (Higgins et al. 2017, disentangled representations), VAE + Normalizing Flows, Conditional VAE, Hierarchical VAE, VQ-VAE (Vector Quantized)",
+                applications: "Generación de imágenes (rostros, dígitos), interpolación en espacio latente, compresión de datos, anomaly detection, generación molecular (drug design), disentangled representations para interpretabilidad",
+                references: "Kingma & Welling (2014, ICLR), Higgins et al. (2017), Rezende & Mohamed (2015)"
+            },
+            difusion: {
+                title: "Modelos de Difusión",
+                icon: "🌊",
+                color: "var(--c-generativos)",
+                definition: "Estado del arte en generación. Aprenden a revertir un proceso de destrucción gradual de señal (cadena de Markov). Denoising Diffusion Probabilistic Models (Ho et al. 2020).",
+                formulas: [
+                    "Forward diffusion: q(x_t|x_{t-1}) = N(x_t; √(1-β_t) x_{t-1}, β_t I)",
+                    "Forma cerrada: q(x_t|x_0) = N(x_t; √ᾱ_t x_0, (1-ᾱ_t)I) donde ᾱ_t = Πₛ(1-βₛ)",
+                    "Objetivo simplificado: L = E_{x_0, ε, t}[||ε − ε_θ(√ᾱ_t x_0 + √(1−ᾱ_t)ε, t)||²]",
+                    "Score matching: aprende ∇_x log p_t(x)",
+                    "SDE unificación: dx = f(x,t)dt + g(t)dw (forward), dx = [f − g²∇log p_t]dt + gdw̄ (reverse)"
+                ],
+                algorithms: "DDPM (Ho et al. 2020, FID 3.17 CIFAR-10), Stable Diffusion / Latent Diffusion (Rombach et al. 2022, opera en espacio latente), DALL-E 2/3, Imagen, Score-based models (Song et al. 2021), DDIM (muestreo determinista)",
+                applications: "Generación de imágenes fotorrealistas (Stable Diffusion), text-to-image (DALL-E, Midjourney), inpainting, super-resolución, generación de video, síntesis de audio, diseño molecular",
+                references: "Ho et al. (2020, NeurIPS), Song et al. (2021, ICLR), Rombach et al. (2022, CVPR)"
+            },
+            nas: {
+                title: "Neural Architecture Search",
+                icon: "🏗️",
+                color: "var(--c-emergentes)",
+                definition: "Automatiza diseño de arquitecturas de redes neuronales como problema de optimización bi-nivel sobre el espacio de arquitecturas A. Meta-nivel que opera sobre Deep Learning.",
+                formulas: [
+                    "Bi-nivel: α* = argmax_{α∈A} Acc_val(w*(α), α)",
+                    "Sujeto a: w*(α) = argmin_w L_train(w, α)",
+                    "Nivel externo: selecciona arquitectura α",
+                    "Nivel interno: entrena pesos w para arquitectura fija",
+                    "DARTS: búsqueda diferenciable continua en lugar de discreta"
+                ],
+                algorithms: "NAS con RL (Zoph & Le 2017, controlador RNN + REINFORCE, 800 GPUs), DARTS (Liu et al. 2019, diferenciable, costo drásticamente reducido), NASNet (Zoph et al. 2018, celdas transferibles), EfficientNet (compound scaling), ENAS, ProxylessNAS",
+                applications: "AutoML (diseño automático de modelos), búsqueda de arquitecturas eficientes (edge devices), NAS para tareas específicas (detección, segmentación), optimización hardware-aware, descubrimiento de nuevas arquitecturas (Transformers)",
+                references: "Zoph & Le (2017, ICLR), Liu et al. (2019), Elsken et al. (2019, JMLR survey)"
+            },
+            causal: {
+                title: "Causal Learning / Machine Learning Causal",
+                icon: "🔗",
+                color: "var(--c-emergentes)",
+                definition: "Trasciende correlaciones estadísticas hacia relaciones causales. Structural Causal Models (Pearl 2009) capturan mecanismos invariantes vs correlaciones frágiles del ML tradicional.",
+                formulas: [
+                    "do-calculus: P(Y|do(X=x)) ≠ P(Y|X=x) (intervención vs observación)",
+                    "SCM: M = ⟨U, V, F, P(U)⟩ con DAG causal",
+                    "Back-door criterion: P(Y|do(X)) = Σ_s P(Y|X,S=s)P(S=s)",
+                    "Jerarquía causal de Pearl:",
+                    "  1. Asociación: P(Y|X) (observacional)",
+                    "  2. Intervención: P(Y|do(X)) (experimental)",
+                    "  3. Contrafactuales: P(Y_x|X=x',Y=y') (imaginación)"
+                ],
+                algorithms: "Causal discovery (algoritmos PC, FCI, GES), do-calculus (Pearl), Causal inference con propensity scores, Instrumental Variables, Difference-in-Differences, Structural Equation Models, Causal representation learning",
+                applications: "Medicina (tratamientos causales vs correlacionales), economía (políticas públicas), robustez distribucional (OOD generalization), fairness en ML (intervenciones causales), ciencia (descubrimiento causal automatizado)",
+                references: "Pearl (2009, Causality), Schölkopf et al. (2021, Proceedings IEEE), Peters et al. (2017)"
+            }
+        };
+
+        // Modal Logic
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modal-body');
+
+        document.querySelectorAll('.area-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const area = this.dataset.area;
+                const data = areasData[area];
+                
+                modalBody.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
+                        <div style="font-size: 3.5rem; margin-bottom: 15px; background: #f8fafc; width: 90px; height: 90px; display: inline-flex; align-items: center; justify-content: center; border-radius: 20px; color: ${data.color};">${data.icon}</div>
+                        <h2 style="color: var(--text-primary); font-size: 2rem; margin-bottom: 10px;">${data.title}</h2>
+                    </div>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.2rem; border-left: 4px solid ${data.color}; padding-left: 15px;">📖 Definición Formal</h3>
+                        <p style="line-height: 1.7; color: var(--text-secondary); font-size: 1rem;">${data.definition}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.2rem; border-left: 4px solid ${data.color}; padding-left: 15px;">🧮 Formulaciones Matemáticas Clave</h3>
+                        <div style="background: #f8fafc; padding: 25px; border-radius: 12px; border: 1px solid var(--border-color);">
+                            ${data.formulas.map(f => `<div style="margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.95rem; color: var(--text-secondary); border-bottom: 1px dashed var(--border-color); padding-bottom: 5px;">${f}</div>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                        <div>
+                            <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">⚙️ Algoritmos</h3>
+                            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary);">${data.algorithms}</p>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">🎯 Aplicaciones</h3>
+                            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary);">${data.applications}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                        <h3 style="color: var(--text-muted); margin-bottom: 10px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;">Referencias</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); font-style: italic;">${data.references}</p>
+                    </div>
+                `;
+                
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scroll
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
